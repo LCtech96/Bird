@@ -280,10 +280,14 @@ REGOLE:
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            model: "llama-3.1-8b-instant",
+            model: "openai/gpt-oss-20b",
             messages: groqMessages,
             temperature: 0.6,
-            max_tokens: 200,
+            // Modello "reasoning": i token di ragionamento contano nel limite,
+            // quindi serve più margine per non troncare la risposta
+            reasoning_effort: "low",
+            include_reasoning: false,
+            max_completion_tokens: 800,
           }),
           signal: controller.signal,
         })
