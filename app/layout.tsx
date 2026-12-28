@@ -1,25 +1,33 @@
 import type { Metadata } from "next"
-import { Inter, Playfair_Display, Cormorant_Garamond, Montserrat } from "next/font/google"
+import localFont from "next/font/local"
 import "./globals.css"
 import { ThemeProvider } from "@/components/ThemeProvider"
 
-const inter = Inter({ subsets: ["latin"], display: "swap" })
-const playfair = Playfair_Display({ 
-  subsets: ["latin"],
+// Font inclusi nel progetto (sottoinsieme latin): la build non dipende da Google Fonts
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "100 900",
+  display: "swap",
+})
+const playfair = localFont({
+  src: "./fonts/playfair-display-latin.woff2",
+  weight: "400 900",
   variable: "--font-playfair",
-  display: "swap"
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 })
-const cormorant = Cormorant_Garamond({ 
-  subsets: ["latin"],
-  weight: ["400", "600"],
+const cormorant = localFont({
+  src: "./fonts/cormorant-garamond-latin.woff2",
+  weight: "300 700",
   variable: "--font-cormorant",
-  display: "swap"
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 })
-const montserrat = Montserrat({ 
-  subsets: ["latin"],
-  weight: ["400", "600"],
+const montserrat = localFont({
+  src: "./fonts/montserrat-latin.woff2",
+  weight: "100 900",
   variable: "--font-montserrat",
-  display: "swap"
+  display: "swap",
 })
 
 export const metadata: Metadata = {
